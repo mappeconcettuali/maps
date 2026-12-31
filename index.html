@@ -31,7 +31,7 @@ small{font-size:13px;color:var(--soft)}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-body{--hh:55px;grid-template-rows:var(--hh) minmax(0,1fr) auto}#edge{position:fixed;top:0;left:0;right:0;height:11px;z-index:40;background:var(--bg);pointer-events:none;display:none}@media(display-mode:standalone){#edge{display:block}}header{position:fixed;top:0;left:0;right:0;height:var(--hh);z-index:3;background:var(--bg);display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line)}
+body{--hh:59px;grid-template-rows:var(--hh) minmax(0,1fr) auto}#edge{position:fixed;top:0;left:0;right:0;height:14px;z-index:40;background:var(--bg);pointer-events:none;display:none}@media(display-mode:standalone){#edge{display:block}}header{position:fixed;top:0;left:0;right:0;height:var(--hh);z-index:3;background:var(--bg);display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line)}
 #ex.d::after{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff6b57;margin-left:7px;vertical-align:1px}
 #undo{width:auto;display:flex;align-items:center;gap:8px;padding:0 12px}@media(max-width:699px){#undo span{display:none}}
 #mr{position:absolute;z-index:3;border:2px dashed #ffe45c;background:#ffe45c2e;pointer-events:none}.ms #stage,.ms .k{cursor:crosshair}
@@ -107,8 +107,9 @@ dialog .c{padding:16px;display:grid;gap:14px}dialog h3{font-size:15px;margin:6px
 #login form{width:min(380px,100%);display:grid;gap:14px}#login h1{font-size:40px;line-height:1.05;margin:0}#login p{margin:0}#login label{display:grid;gap:4px;font-weight:600}
 #login input{background:#fff;color:#14183a;border-color:transparent}#login button.p{background:#ffe45c;color:#14183a}#login button.q{color:#fff;text-decoration:underline;background:none}#lm{min-height:24px}
 </style>
-<style>header{padding:11px 12px 3px!important}header button,#book .bh button,#book .bf button{min-height:40px}header .i,#book .bh .i{width:40px}#book .bh{padding:4px 10px}#book .bf{padding:4px 10px;min-height:49px}#pg{padding-top:14px}#toast{top:60px}</style>
+<style>header{padding:15px 12px 3px!important}header button,#book .bh button,#book .bf button{min-height:40px}header .i,#book .bh .i{width:40px}#book .bh{padding:4px 10px}#book .bf{padding:4px 10px;min-height:49px}#pg{padding-top:14px}#toast{top:60px}</style>
 <style>#pg:focus,#pg:focus-visible{outline:none}</style>
+<style>.lb.on{outline:4px solid #ffe45c;outline-offset:2px}</style>
 <div id="edge" aria-hidden="true"></div>
 <div id="login" hidden><form id="lf"><h1>Mappe concettuali</h1><p id="lp">Accedi per aprire le tue mappe.</p><label>Email<input id="le" type="email" name="email" autocomplete="username" required></label><label>Password<input id="lw" type="password" name="password" autocomplete="current-password" required></label><p id="lm" role="alert"></p><button class="p">Entra</button><button type="button" class="q" id="lr0">Password dimenticata</button></form></div>
 <style>
@@ -126,7 +127,7 @@ dialog .c{padding:16px;display:grid;gap:14px}dialog h3{font-size:15px;margin:6px
 <dialog id="dn" aria-labelledby="dnh"><div class="h"><h2 id="dnh">Aggiungi nota</h2><button data-x>Chiudi</button></div><div class="c"><p id="dnt" class="x" style="margin:0;max-height:30vh;overflow:auto"></p><textarea id="nn" rows="5" aria-label="La tua nota" placeholder="La tua nota su questo passo"></textarea><button class="p" id="ng">Aggiungi alla mappa</button></div></dialog>
 <dialog id="dw" aria-labelledby="dwh"><div class="h"><h2 id="dwh">Nuovo testo</h2><button data-x>Chiudi</button></div><div class="c"><textarea id="wt" rows="8" aria-label="Testo" placeholder="Incolla o scrivi qui"></textarea><div class="row"><button class="p" id="wg">Aggiungi</button><button id="wm">Aggiungi e continua</button><button class="q" id="wj" hidden>Unisci le righe spezzate</button></div></div></dialog>
 <dialog id="dy" aria-labelledby="dyh"><div class="h"><h2 id="dyh">Titolo</h2><button data-x>Chiudi</button></div><div class="c"><p id="tyv" class="x"></p><div id="sw" role="group" aria-label="Colore"></div><label><small>Un altro colore</small><input type="color" id="twc"></label><label><small>Intensità dello sfondo</small><input type="range" id="tk" min="0" max="100" step="1"></label><div class="row"><button class="p" id="tyo">Applica</button><button class="q" id="tyn">Torna testo normale</button></div></div></dialog>
-<dialog id="dl1" aria-labelledby="dlh"><div class="h"><h2 id="dlh">Collegamento</h2><button data-x>Chiudi</button></div><div class="c"><p id="lt" style="margin:0"></p><label><small>Connettivo, se serve</small><input id="ll" maxlength="60"></label><div class="chips" id="lc"></div><div class="row"><button class="p" id="lo">Fatto</button><button id="lr">Inverti la freccia</button><button class="q bad" id="ld">Elimina</button></div></div></dialog>
+<dialog id="dl1" aria-labelledby="dlh"><div class="h"><h2 id="dlh">Collegamento</h2><button data-x>Chiudi</button></div><div class="c"><p id="lt" style="margin:0"></p><label><small>Titoletto o connettivo, se serve</small><input id="ll" maxlength="60"></label><div class="chips" id="lc"></div><div class="row"><button class="p" id="lo">Fatto</button><button id="lv">Collega un altro testo</button><button id="lr">Inverti la freccia</button><button class="q bad" id="ld">Elimina</button></div></div></dialog>
 <dialog id="dm" aria-labelledby="dmh"><div class="h"><h2 id="dmh">Importa</h2><button data-x>Chiudi</button></div><div class="c"><p id="dmt" style="margin:0"></p><div class="row"><button class="p" id="mo"></button><button id="mc">Tieni entrambe</button></div></div></dialog>
 <dialog id="df" aria-labelledby="dfh"><div class="h"><h2 id="dfh">Salvataggio automatico su file</h2><button data-x>Chiudi</button></div><div class="c"><p id="dft" style="margin:0"></p><div class="row"><button class="p" id="fr">Riprendi</button><button id="fnew">Crea un file nuovo</button><button id="fold">Usa un file che ho già</button><button class="q bad" id="foff">Scollega il file</button></div></div></dialog>
 <dialog id="dk" aria-labelledby="dkh"><div class="h"><h2 id="dkh">Due versioni diverse</h2></div><div class="c"><p style="margin:0">Il file è cambiato su un altro dispositivo e qui ci sono modifiche non ancora salvate nel file. Quale versione vuoi tenere?</p><div class="row"><button class="p" id="kb">Tieni entrambe</button><button id="kf">Quella del file</button><button id="kh">Quella di qui</button></div></div></dialog>
@@ -188,6 +189,16 @@ async function boot(){
 /* i testi che la prima versione teneva fuori dalla mappa compaiono in coda, sotto gli altri */
 function all(){const a=Object.entries(S.cards).filter(([,c])=>c.map===cur).map(([id,c])=>({id,...c})),on=a.filter(c=>c.on);let y=on.reduce((m,c)=>Math.max(m,c.y+hOf(c)),0)+50;const x=on.length?Math.min(...on.map(c=>c.x)):0;
   a.filter(c=>!c.on).sort((p,q)=>p.t-q.t||(p.i||0)-(q.i||0)).forEach(c=>{c.x=x;c.y=y;y+=hOf(c)+50});return a}
+const kids=id=>Object.entries(S.links).filter(([,l])=>l.via===id);
+/* estremi di una freccia; E(id,x,y) = bordo del foglietto verso un punto, C(id) = centro, o niente se non c'è */
+function geo(l,E,C,n=0){const v=n<8&&l.via&&S.links[l.via],b=C(l.b);if(v&&C(v.a)&&C(v.b)){const m=midL(geo(v,E,C,n+1));return[...m,...E(l.b,...m)]}return[...E(l.a,...b),...E(l.b,...C(l.a))]}
+const midL=g=>[(g[0]+g[2])/2,(g[1]+g[3])/2];
+/* se si toglie la freccia che porta il titoletto, il titoletto passa a una di quelle che restano */
+function cutL(D){D=new Set(D);const N={},ops=[...D].map(i=>['links',i,null]);for(const i of D){const L=N[i]||S.links[i],K=Object.keys(S.links).filter(k=>!D.has(k)&&(N[k]||S.links[k]).via===i);
+  K.forEach((k,j)=>{const l={...(N[k]||S.links[k])};if(j)l.via=K[0];else{l.label=L.label||l.label||'';if(L.via&&!D.has(L.via))l.via=L.via;else delete l.via}N[k]=l})}
+  return[...ops,...Object.entries(N).map(([k,l])=>['links',k,l])]}
+let viaL='';const via=()=>from&&S.links[viaL]?viaL:'';
+const elC=i=>{const k=els.get(i);return k&&[k._x+k._w/2,k._y+k.offsetHeight/2]},elE=(i,x,y)=>edge(els.get(i),x,y);
 const links=()=>Object.entries(S.links).filter(([,l])=>S.cards[l.a]?.map===cur&&S.cards[l.b]?.map===cur).map(([id,l])=>({id,...l}));
 function marked(c){let t=c.text,o='',p=0;for(const [a,b] of c.marks||[]){o+=esc(t.slice(p,a))+'<u>'+esc(t.slice(a,b))+'</u>';p=b}return o+esc(t.slice(p))}
 const cutS=(s,n)=>s.length>n?s.slice(0,n).trimEnd()+'…':s;
@@ -223,7 +234,7 @@ let vt;const keep=()=>{const c=cur;clearTimeout(vt);vt=setTimeout(()=>ls('v-'+c,
 function map(){
   let p=all();const seen=new Set();$('me').hidden=!!p.length;if(ready&&!p.length)msg('Incolla il primo testo','Tocca «Nuovo testo» per ogni pezzetto che vuoi mettere sulla mappa.');
   for(const c of p){seen.add(c.id);let e=els.get(c.id);if(!e){e=document.createElement('div');e.dataset.id=c.id;e.tabIndex=0;e.setAttribute('role','button');$('ks').append(e);els.set(c.id,e)}
-    e.className='k'+(sel===c.id||from===c.id||MS.has(c.id)?' s':'')+(drag?.held&&drag.id===c.id?' up':'')+(c.ti?' ti':'')+(c.pi?' pi':'');e._w=wOf(c);if(c.ti||e._ti){dress(e,c);e._ti=c.ti}const h=`<div class="x">${marked(c)}</div>`+(c.note?`<div class="n">${marked({text:c.note,marks:c.nm})}</div>`:'');
+    e.className='k'+(sel===c.id||from===c.id&&!via()||MS.has(c.id)?' s':'')+(drag?.held&&drag.id===c.id?' up':'')+(c.ti?' ti':'')+(c.pi?' pi':'');e._w=wOf(c);if(c.ti||e._ti){dress(e,c);e._ti=c.ti}const h=`<div class="x">${marked(c)}</div>`+(c.note?`<div class="n">${marked({text:c.note,marks:c.nm})}</div>`:'');
     if(e._h!==h&&stroke?.id!==c.id){e.innerHTML=h;e._h=h}}
   for(const [id,e] of els)if(!seen.has(id)){e.remove();els.delete(id)}
   for(const c of all()){const e=els.get(c.id);if(drag?.id!==c.id){e.style.left=c.x+'px';e.style.top=c.y+'px';e._x=c.x;e._y=c.y}}
@@ -238,23 +249,23 @@ function arrowAt(p){const x=(p.x-V.x)/V.z,y=(p.y-V.y)/V.z;let b='',d=20/V.z;for(
 function lines(){
   let s='';const ids=new Set();seg=[];
   for(const l of links()){const A=els.get(l.a),B=els.get(l.b);if(!A||!B)continue;
-    const [x1,y1]=edge(A,B._x+B._w/2,B._y+B.offsetHeight/2),[x2,y2]=edge(B,A._x+A._w/2,A._y+A.offsetHeight/2);
+    const [x1,y1,x2,y2]=geo(l,elE,elC);
     s+=`<path fill="none" marker-end="url(#ar)" d="M${x1} ${y1}L${x2} ${y2}"/>`;
     seg.push([l.id,x1,y1,x2,y2]);if(!l.label)continue;ids.add(l.id);
-    let b=lbs.get(l.id);if(!b){b=document.createElement('button');b.className='lb';b.onclick=()=>linkD(l.id);$('ks').append(b);lbs.set(l.id,b)}
-    b.textContent=l.label;b.setAttribute('aria-label','Collegamento: '+l.label);b.style.left=(x1+x2)/2+'px';b.style.top=(y1+y2)/2+'px'}
+    let b=lbs.get(l.id);if(!b){b=document.createElement('button');b.className='lb';b.dataset.l=l.id;b.onclick=()=>{if(!from)linkD(l.id)};$('ks').append(b);lbs.set(l.id,b)}
+    b.textContent=l.label;b.classList.toggle('on',via()===l.id);b.setAttribute('aria-label','Collegamento: '+l.label);b.style.left=(x1+x2)/2+'px';b.style.top=(y1+y2)/2+'px'}
   $('ln').innerHTML=s;for(const [id,b] of lbs)if(!ids.has(id)){b.remove();lbs.delete(id)}
 }
 const EV=$('dc').querySelector('[data-er]').innerHTML,HL=$('dc').querySelector('[data-hl]').innerHTML;
 function bar(){
-  const k=!ready?'w':ms?'m'+MS.size:hl?er?'he':'h':from?'f':sel?'s'+(S.cards[sel]?.pi||''):rd?'nr':'n';if($('bar')._k===k)return;$('bar')._k=k;
+  const k=!ready?'w':ms?'m'+MS.size:hl?er?'he':'h':from?'f'+viaL:sel?'s'+(S.cards[sel]?.pi||''):rd?'nr':'n';if($('bar')._k===k)return;$('bar')._k=k;
   $('bar').innerHTML={w:'',h:`<div><button class="i" data-hl aria-pressed="${!er}" aria-label="Evidenziatore" title="Evidenziatore">${HL}</button><button class="i" data-er aria-pressed="${er}" aria-label="Gomma" title="Gomma">${EV}</button>${er?`<label class="sz"><i></i><input type="range" min="5" max="45" step="1" data-sz aria-label="Grandezza della gomma"></label>`:'<p>Passa sul testo da evidenziare</p>'}<button data-b="hl">Fine</button></div>`,
-    f:'<div><p>Trascina dal foglietto evidenziato fino a quello da collegare</p><button data-b="no">Annulla</button></div>',
+    f:'<div><p>'+(via()?'Trascina dal titoletto, o tocca il testo da collegare':'Trascina dal foglietto evidenziato fino a quello da collegare')+'</p><button data-b="no">Annulla</button></div>',
     s:`<div><button class="p" data-b="open">Apri</button><button data-b="link">Collega</button><button data-b="ti">Titolo</button><button data-b="pi">${S.cards[sel]?.pi?'Testo':'Post-it'}</button><button class="q bad" data-b="del">Elimina</button></div>`,
     m:`<div><p>${MS.size?MS.size===1?'1 selezionato':MS.size+' selezionati':'Trascina un rettangolo sui foglietti'}</p>${MS.size?'<button data-b="mpi">Post-it</button><button class="q bad" data-b="mdel">Elimina</button>':''}<button data-b="mend">Fine</button></div>`,
     n:`<div><button class="p" data-b="new">Nuovo testo</button><button class="i" data-b="newp" aria-label="Nuovo post-it" title="Nuovo post-it"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10l-6 6H4zM20 14h-6v6M8 9h8"/></svg></button><button class="i" data-hl aria-pressed="false" aria-label="Evidenziatore" title="Evidenziatore">${HL}</button><button class="i" data-b="multi" aria-label="Seleziona più foglietti" title="Seleziona più foglietti"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1" stroke-dasharray="3.4 3"/></svg></button>${rd?"":'<button data-b="book">Libro</button>'}</div>`}[k[0]];sizes();
 }
-$('bar').onclick=e=>{const b=e.target.closest('button')?.dataset.b;if(b==='hl')setHl(false);if(b==='new')write();if(b==='newp')write(true);if(b==='pi')commit([postit(sel,!S.cards[sel].pi)]);if(b==='mpi'){const D=[...MS],v=D.some(i=>!S.cards[i].pi);commit(D.map(i=>postit(i,v)))}if(b==='multi')setMs(true);if(b==='mend')setMs(false);if(b==='mdel'){const n=MS.size,D=[...MS];ms=false;MS.clear();commit([...D.map(i=>['cards',i,null]),...Object.entries(S.links).filter(([,l])=>D.includes(l.a)||D.includes(l.b)).map(([k])=>['links',k,null])],n===1?'1 foglietto eliminato':n+' foglietti eliminati')}if(b==='book')bookOpen();if(b==='no')from='';if(b==='open')card(sel);if(b==='link'){from=sel;sel=''}if(b==='del')del(sel);if(b==='ti')styleD(sel);draw()};
+$('bar').onclick=e=>{const b=e.target.closest('button')?.dataset.b;if(b==='hl')setHl(false);if(b==='new')write();if(b==='newp')write(true);if(b==='pi')commit([postit(sel,!S.cards[sel].pi)]);if(b==='mpi'){const D=[...MS],v=D.some(i=>!S.cards[i].pi);commit(D.map(i=>postit(i,v)))}if(b==='multi')setMs(true);if(b==='mend')setMs(false);if(b==='mdel'){const n=MS.size,D=[...MS];ms=false;MS.clear();commit([...D.map(i=>['cards',i,null]),...cutL(Object.entries(S.links).filter(([,l])=>D.includes(l.a)||D.includes(l.b)).map(([k])=>k))],n===1?'1 foglietto eliminato':n+' foglietti eliminati')}if(b==='book')bookOpen();if(b==='no')from=viaL='';if(b==='open')card(sel);if(b==='link'){from=sel;viaL='';sel=''}if(b==='del')del(sel);if(b==='ti')styleD(sel);draw()};
 function setMs(v){ms=v;MS.clear();if(v){hl=er=false;sel=from=''}render()}
 function setHl(v){ms=false;MS.clear();hl=v;er=false;sel=from='';last=null;getSelection().removeAllRanges();$('cu').disabled=true;render()}
 document.addEventListener('click',e=>{if(e.target.closest('[data-er]')){er=!er;return render()}if(e.target.closest('[data-hl]')){if(hl&&er){er=false;return render()}if(open&&!$('ce').hidden)$('ed').click();setHl(!hl)}});
@@ -305,8 +316,8 @@ ct.addEventListener('pointerup',e=>{if(wipe?.p===e.pointerId)return wipeEnd(true
 const P=new Map();let drag=null,pan=null,pin=null;const st=$('stage');
 const at=e=>{const r=st.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
 function zoom(z,x,y){z=Math.min(2.5,Math.max(.12,z));V.x=x-(x-V.x)*z/V.z;V.y=y-(y-V.y)*z/V.z;V.z=z;view();keep()}
-st.addEventListener('pointerdown',e=>{if(e.target.closest('.lb')&&!hl&&!ms||e.button)return;const p=at(e);P.set(e.pointerId,p);const k=e.target.closest('.k'),x=e.target.closest('.x,.n');try{st.setPointerCapture(e.pointerId)}catch{}
-  if(P.size===1&&from&&!hl&&k?.dataset.id===from){pull={x:p.x,y:p.y,s:p,mv:false,to:''};return}
+st.addEventListener('pointerdown',e=>{const lb=e.target.closest('.lb')?.dataset.l;if(lb&&!hl&&!ms&&via()!==lb||e.button)return;const p=at(e);P.set(e.pointerId,p);const k=e.target.closest('.k'),x=e.target.closest('.x,.n');try{st.setPointerCapture(e.pointerId)}catch{}
+  if(P.size===1&&from&&!hl&&(via()?via()===lb:k?.dataset.id===from)){pull={x:p.x,y:p.y,s:p,mv:false,to:''};return}
   if(P.size===1&&ms){mr={s:p,id:k?.dataset.id||'',b:new Set(MS),mv:false,el:null};return}
   if(P.size===1){if(hl&&er)return wipeOn(st,e);if(hl&&x){strokeOn(x,k.dataset.id,e.clientX,e.clientY,x.classList.contains('n'));if(stroke)return}if(k&&!hl&&e.pointerType==='mouse')drag={id:k.dataset.id,s:p,x:k._x,y:k._y,mv:false};else if(k&&!hl&&!from&&sel===k.dataset.id)drag={id:sel,s:p,at:p,x:k._x,y:k._y,mv:false,tc:1};else pan={s:p,x:V.x,y:V.y,mv:false,id:k&&!hl?k.dataset.id:''}}
   else if(P.size===2){mrEnd(false);wipeEnd(false);pullEnd();strokeEnd(false);if(drag){const k=els.get(drag.id);if(k){k._x=drag.x;k._y=drag.y;k.style.left=k._x+'px';k.style.top=k._y+'px'}drag=null;lines();draw()}pan=null;const [a,b]=[...P.values()];pin={d:Math.hypot(a.x-b.x,a.y-b.y)||1,z:V.z,mx:(a.x+b.x)/2,my:(a.y+b.y)/2}}});
@@ -317,7 +328,7 @@ st.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const p=at(e
   if(drag){const k=els.get(drag.id);if(!k)return;k._x=Math.round(drag.x+dx/V.z);k._y=Math.round(drag.y+dy/V.z);k.style.left=k._x+'px';k.style.top=k._y+'px';lines()}else{V.x=pan.x+dx;V.y=pan.y+dy;view()}});
 let pull=null;
 function pullDraw(){const A=els.get(from);if(!pull||!A)return;const x=(pull.x-V.x)/V.z,y=(pull.y-V.y)/V.z,m=12/V.z;let to='';for(const [i,e] of els)if(i!==from&&x>e._x-m&&x<e._x+e._w+m&&y>e._y-m&&y<e._y+e.offsetHeight+m)to=i;
-  if(to!==pull.to){els.get(pull.to)?.classList.remove('t');els.get(to)?.classList.add('t');pull.to=to}const B2=els.get(to),[a,b]=edge(A,B2?B2._x+B2._w/2:x,B2?B2._y+B2.offsetHeight/2:y),[c,d]=B2?edge(B2,A._x+A._w/2,A._y+A.offsetHeight/2):[x,y];$('tl').setAttribute('d',`M${a} ${b}L${c} ${d}`)}
+  if(to!==pull.to){els.get(pull.to)?.classList.remove('t');els.get(to)?.classList.add('t');pull.to=to}const B2=els.get(to),v=via()&&midL(geo(S.links[viaL],elE,elC)),[a,b]=v||edge(A,B2?B2._x+B2._w/2:x,B2?B2._y+B2.offsetHeight/2:y),[c,d]=B2?edge(B2,...(v||elC(from))):[x,y];$('tl').setAttribute('d',`M${a} ${b}L${c} ${d}`)}
 /* vicino al bordo la mappa scorre, per raggiungere i foglietti fuori vista */
 function pullPan(){if(!pull)return;const r=st.getBoundingClientRect(),g=44,s=(v,m)=>v<g?(g-v)/4:v>m-g?-(v-m+g)/4:0,dx=s(pull.x,r.width),dy=s(pull.y,r.height);if(dx||dy){V.x+=Math.max(-11,Math.min(11,dx));V.y+=Math.max(-11,Math.min(11,dy));view();pullDraw()}requestAnimationFrame(pullPan)}
 function pullEnd(){if(!pull)return;els.get(pull.to)?.classList.remove('t');pull=null;$('tl').removeAttribute('d');keep()}
@@ -331,13 +342,15 @@ function mrEnd(ok){const m=mr;if(!m)return;mr=null;m.el?.remove();if(!ok){MS.cle
 function dragPan(d){if(drag!==d)return;const k=els.get(d.id),r=st.getBoundingClientRect(),g=44,s=(v,m)=>v<g?(g-v)/4:v>m-g?-(v-m+g)/4:0,c=v=>Math.max(-11,Math.min(11,v)),dx=c(s(d.at.x,r.width)),dy=c(s(d.at.y,r.height));if(k&&d.mv&&(dx||dy)){V.x+=dx;V.y+=dy;d.x-=dx/V.z;d.y-=dy/V.z;k._x=Math.round(d.x+(d.at.x-d.s.x)/V.z);k._y=Math.round(d.y+(d.at.y-d.s.y)/V.z);k.style.left=k._x+'px';k.style.top=k._y+'px';view();lines();keep()}requestAnimationFrame(()=>dragPan(d))}
 /* a fine gesto ridisegna tutta la mappa */
 const fresh=()=>{const w=$('world');w.style.opacity='.999';requestAnimationFrame(()=>requestAnimationFrame(()=>w.style.opacity=''))};
-const up=e=>{if(!P.delete(e.pointerId))return;if(mr)return mrEnd(e.type==='pointerup');if(wipe)return wipeEnd(e.type==='pointerup');if(stroke)return strokeEnd(e.type==='pointerup');if(pull){const q=pull,ok=e.type==='pointerup';pullEnd();if(ok&&!q.mv)tap(from);else if(ok&&q.to)tap(q.to);return}if(P.size<2)pin=null;const d=drag,q=pan;drag=pan=null;if(e.type==='pointercancel')return draw();
+const up=e=>{if(!P.delete(e.pointerId))return;if(mr)return mrEnd(e.type==='pointerup');if(wipe)return wipeEnd(e.type==='pointerup');if(stroke)return strokeEnd(e.type==='pointerup');if(pull){const q=pull,ok=e.type==='pointerup';pullEnd();if(ok&&!q.mv){if(!via())tap(from)}else if(ok&&q.to)tap(q.to);return}if(P.size<2)pin=null;const d=drag,q=pan;drag=pan=null;if(e.type==='pointercancel')return draw();
   if(d){const k=els.get(d.id);if(d.mv)fresh();if(d.mv&&k)patch('cards',d.id,{x:k._x,y:k._y,on:true});else if(!d.mv)tap(d.id);if(d.held)draw()}else if(q){if(q.mv)keep();else if(q.id)tap(q.id);else{const l=!hl&&!from&&arrowAt(q.s);sel='';draw();if(l)linkD(l)}}};
 st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
 st.addEventListener('wheel',e=>{e.preventDefault();if(stroke||wipe)return;const p=at(e);if(e.ctrlKey||e.metaKey)zoom(V.z*Math.exp(-e.deltaY*.01),p.x,p.y);else{V.x-=e.deltaX;V.y-=e.deltaY;view();keep()}},{passive:false});
 st.addEventListener('keydown',e=>{const k=e.target.closest('.k');if(!k)return;const id=k.dataset.id,m={ArrowLeft:[-20,0],ArrowRight:[20,0],ArrowUp:[0,-20],ArrowDown:[0,20]}[e.key];if(m){e.preventDefault();patch('cards',id,{x:k._x+m[0],y:k._y+m[1],on:true})}else if(e.key==='Enter'||e.key===' '){e.preventDefault();tap(id)}else if(e.key==='Delete'&&!ms)del(id)});
 function tap(id){
-  if(from){const a=from;from='';if(a!==id&&!links().some(l=>l.a===a&&l.b===id||l.a===id&&l.b===a))commit([['links',uid(),{map:cur,a,b:id,label:''}]],'Collegati. Per un connettivo tocca la freccia');draw()}
+  if(from){const a=from,v=via();from=viaL='';
+    if(v){const L=S.links[v],o=links().find(l=>l.a===a&&l.b===id);if(id===a||L.b===id||o?.via===v)toast('È già collegato a questo titoletto.');else if(o&&!kids(o.id).length)patch('links',o.id,{via:v},'Collegato al titoletto');else commit([['links',uid(),{map:cur,a,b:id,label:'',via:v}]],'Collegato al titoletto')}
+    else if(a!==id&&!links().some(l=>l.a===a&&l.b===id||l.a===id&&l.b===a))commit([['links',uid(),{map:cur,a,b:id,label:''}]],'Collegati. Per un connettivo tocca la freccia');draw()}
   else if(sel===id)card(id);else{sel=id;draw()}
 }
 const mid=f=>()=>{const r=st.getBoundingClientRect();zoom(V.z*f,r.width/2,r.height/2)};$('zi').onclick=mid(1.25);$('zo').onclick=mid(.8);$('fit').onclick=fit;
@@ -358,12 +371,12 @@ document.addEventListener('paste',e=>{if(document.querySelector('dialog[open]')|
 const postit=(id,v)=>{const {ti,tc,tk,pi,...c}=S.cards[id];return['cards',id,v?{...c,pi:1}:c]};
 /* un post-it nuovo nasce nel primo spazio libero vicino al centro della vista */
 function near(){const R=st.getBoundingClientRect(),cx=(R.width/2-V.x)/V.z-75,cy=(R.height*.42-V.y)/V.z-35,o=all();for(let q=0;q<16;q++)for(let i=-q;i<=q;i++)for(let j=-q;j<=q;j++){if(Math.max(Math.abs(i),Math.abs(j))!==q)continue;const x=Math.round(cx+i*85),y=Math.round(cy+j*60);if(o.every(c=>x+166<c.x||x>c.x+wOf(c)+16||y+96<c.y||y>c.y+hOf(c)+16))return{x,y}}return below()}
-function del(id){if(!S.cards[id])return;sel='';commit([['cards',id,null],...Object.entries(S.links).filter(([,l])=>l.a===id||l.b===id).map(([k])=>['links',k,null])],'Testo eliminato')}
+function del(id){if(!S.cards[id])return;sel='';commit([['cards',id,null],...cutL(Object.entries(S.links).filter(([,l])=>l.a===id||l.b===id).map(([k])=>k))],'Testo eliminato')}
 
 function card(id){
   const c=S.cards[id];if(!c)return;if(open&&open!==id)saveNote();open=id;last=null;
   ct.innerHTML=marked(c);ct.hidden=false;$('ce').hidden=true;$('ed').textContent='Modifica';$('cu').disabled=true;$('no').value=c.note||'';
-  const L=links().filter(l=>l.a===id||l.b===id).map(l=>{const o=l.a===id?l.b:l.a;return`<div><button data-o="${esc(o)}">${l.a===id?'→':'←'} ${l.label?`<b>${esc(l.label)}</b> `:''}${esc(cutS(S.cards[o].text,90))}</button><button data-l="${esc(l.id)}" aria-label="Modifica la freccia">Freccia</button></div>`});
+  const L=links().filter(l=>l.a===id||l.b===id).map(l=>{const o=l.a===id?l.b:l.a;return`<div><button data-o="${esc(o)}">${l.a===id?'→':'←'} ${l.label||S.links[l.via]?.label?`<b>${esc(l.label||S.links[l.via].label)}</b> `:''}${esc(cutS(S.cards[o].text,90))}</button><button data-l="${esc(l.id)}" aria-label="Modifica la freccia">Freccia</button></div>`});
   $('rel').innerHTML=L.join('');$('relw').hidden=!L.length;$('li').disabled=all().length<2;$('lb1').hidden=!(c.ref&&B&&c.ref.b===B.title);
   const M=maps().filter(m=>m[0]!==cur);$('cow').hidden=!M.length;$('co').innerHTML='<option value="">Scegli la mappa</option>'+M.map(([i,m])=>`<option value="${esc(i)}">${esc(m.name)}</option>`).join('');
   if(!$('dc').open)$('dc').showModal();$('dc').scrollTop=0;render();
@@ -381,7 +394,7 @@ $('cu').onclick=()=>{const c=S.cards[open];if(!last||!c)return;const [a,b]=last,
 function saveText(){const c=S.cards[open],v=$('ce').value.trim();if(!c||!v||v===c.text)return;const o=c.text;let p=0,s=0;while(p<o.length&&p<v.length&&o[p]===v[p])p++;while(s<o.length-p&&s<v.length-p&&o[o.length-1-s]===v[v.length-1-s])s++;
   const d=v.length-o.length;patch('cards',open,{text:v,marks:(c.marks||[]).map(([a,b])=>b<=p?[a,b]:a>=o.length-s?[a+d,b+d]:a<=p&&b>=o.length-s?[a,b+d]:null).filter(r=>r&&r[1]>r[0])})}
 $('ed').onclick=()=>{if($('ce').hidden){hl=er=false;$('ce').value=S.cards[open].text;$('ce').hidden=false;ct.hidden=true;$('ed').textContent='Salva testo';last=null;$('cu').disabled=true;render();$('ce').focus()}else{saveText();ct.innerHTML=marked(S.cards[open]);ct.hidden=false;$('ce').hidden=true;$('ed').textContent='Modifica'}};
-$('li').onclick=()=>{const id=open;$('dc').close();sel='';from=id;render()};
+$('li').onclick=()=>{const id=open;$('dc').close();sel=viaL='';from=id;render()};
 $('de1').onclick=()=>{const id=open;$('no').value=S.cards[id].note||'';$('ce').hidden=true;$('dc').close();del(id)};
 $('co').onchange=()=>{const m=$('co').value,c=S.cards[open];$('co').value='';if(!S.maps[m]||!c)return;saveNote();const k=cur;cur=m;const p=below();cur=k;const {from:_,i:_i,...r}=S.cards[open];commit([['cards',uid(),{...r,map:m,on:true,t:Date.now(),...p}]],'Copiato in '+cutS(S.maps[m].name,30))};
 
@@ -397,11 +410,13 @@ $('tib').onclick=()=>{const id=open;$('dc').close();styleD(id)};
 /* ---------- collegamento ---------- */
 $('lc').innerHTML=LAB.map(l=>`<button>${l}</button>`).join('');
 function linkD(id){const l=S.links[id];if(!l)return;lk=id;$('ll').value=l.label||'';ltxt();$('dl1').showModal()}
-const ltxt=()=>{const l=S.links[lk];$('lt').textContent=`«${cutS(S.cards[l.a]?.text||'',70)}» → «${cutS(S.cards[l.b]?.text||'',70)}»`};
+const ltxt=()=>{const l=S.links[lk],q=i=>`«${cutS(S.cards[i]?.text||'',60)}»`,K=kids(lk),v=S.links[l.via];$('lt').textContent=(v?.label||q(l.a))+' → '+[l.b,...K.map(([,k])=>k.b)].map(q).join(', ');$('lr').hidden=!!(v||K.length);$('lv').hidden=!(l.label||'').trim()&&!K.length};
+$('lv').onclick=()=>{const id=lk;$('dl1').close();if(!S.links[id])return;from=S.links[id].a;viaL=id;sel='';draw()};
+$('ll').addEventListener('input',()=>{$('lv').hidden=!$('ll').value.trim()&&!kids(lk).length});
 $('dl1').addEventListener('close',()=>{const v=$('ll').value.trim();if(S.links[lk]&&(S.links[lk].label||'')!==v)patch('links',lk,{label:v});lk=''});$('lo').onclick=()=>$('dl1').close();$('ll').onkeydown=e=>{if(e.key==='Enter')$('dl1').close()};
 $('lc').onclick=e=>{if(e.target.tagName==='BUTTON'){$('ll').value=e.target.textContent;$('dl1').close()}};
 $('lr').onclick=()=>{const l=S.links[lk];patch('links',lk,{a:l.b,b:l.a});ltxt()};
-$('ld').onclick=()=>{const id=lk;lk='';$('dl1').close();commit([['links',id,null]],'Collegamento eliminato')};
+$('ld').onclick=()=>{const id=lk;lk='';$('dl1').close();commit(cutL([id]),'Collegamento eliminato')};
 
 /* ---------- ordine di lettura: dal più in alto, seguendo le frecce ---------- */
 function order(){let rest=all().sort((a,b)=>a.y-b.y||a.x-b.x);const L=links(),deg={},out=[];rest.forEach(c=>deg[c.id]=0);L.forEach(l=>deg[l.b]++);let prev='';
@@ -424,7 +439,7 @@ function makePdf(){
   const d=new jsPDF({unit:'pt',compress:true,format:[w*z,h*z],orientation:w>h?'l':'p',userUnit:1});reg(d);d.setProperties({title:name});
   d.setFillColor(47,73,209);d.rect(0,0,w,h,'F');d.setTextColor(255,255,255);d.setFontSize(15*z);d.text(name,20*z,28*z);
   const P=(x,y)=>[(x-x0)*z,(y-y0)*z],E=(b,tx,ty)=>{const cx=b.x+b.cw/2,cy=b.y+b.h/2,dx=tx-cx,dy=ty-cy,k=Math.min((b.cw/2+4)/(Math.abs(dx)||1e-6),(b.h/2+4)/(Math.abs(dy)||1e-6),1);return[cx+dx*k,cy+dy*k]},lab=[];
-  for(const l of links()){const a=B[l.a],b=B[l.b],p=P(...E(a,b.x+b.cw/2,b.y+b.h/2)),q=P(...E(b,a.x+a.cw/2,a.y+a.h/2)),g=Math.atan2(q[1]-p[1],q[0]-p[0]),s=9*z;d.setDrawColor(255,255,255);d.setLineWidth(1.6*z);d.line(p[0],p[1],q[0]-s*.7*Math.cos(g),q[1]-s*.7*Math.sin(g));d.setFillColor(255,255,255);d.triangle(q[0],q[1],q[0]-s*Math.cos(g-.45),q[1]-s*Math.sin(g-.45),q[0]-s*Math.cos(g+.45),q[1]-s*Math.sin(g+.45),'F');if(l.label)lab.push([l.label,(p[0]+q[0])/2,(p[1]+q[1])/2])}
+  for(const l of links()){const a=B[l.a],b=B[l.b],G=geo(l,(i,x,y)=>E(B[i],x,y),i=>B[i]&&[B[i].x+B[i].cw/2,B[i].y+B[i].h/2]),p=P(G[0],G[1]),q=P(G[2],G[3]),g=Math.atan2(q[1]-p[1],q[0]-p[0]),s=9*z;d.setDrawColor(255,255,255);d.setLineWidth(1.6*z);d.line(p[0],p[1],q[0]-s*.7*Math.cos(g),q[1]-s*.7*Math.sin(g));d.setFillColor(255,255,255);d.triangle(q[0],q[1],q[0]-s*Math.cos(g-.45),q[1]-s*Math.sin(g-.45),q[0]-s*Math.cos(g+.45),q[1]-s*Math.sin(g+.45),'F');if(l.label)lab.push([l.label,(p[0]+q[0])/2,(p[1]+q[1])/2])}
   const sc=l=>({r:l.r.map(q=>({...q,x:q.x*z})),h:l.h.map(a=>a.map(n=>n*z))});
   for(const c of cs){const b=B[c.id],cw=b.cw,[x,y]=P(b.x,b.y);if(b.s){d.setFillColor(...b.s.b);d.setDrawColor(...rgb(b.s.h));d.setLineWidth(2.2*z);d.roundedRect(x,y,cw*z,b.h*z,7*z,7*z,'FD');d.setTextColor(...b.s.t)}else{b.pi?d.setFillColor(255,240,163):d.setFillColor(255,255,255);d.rect(x,y,cw*z,b.h*z,'F');d.setTextColor(20,24,58)}let yy=y+(pad+b.f*.87)*z;b.t.forEach(l=>{put1(d,sc(l),x+pad*z,yy,b.f*z);yy+=b.g*z});if(b.n.length){d.setDrawColor(150,155,190);d.setLineWidth(.5*z);d.line(x+pad*z,yy-6*z,x+(cw-pad)*z,yy-6*z);yy+=7*z;b.n.forEach(l=>{put1(d,sc(l),x+pad*z,yy,9.5*z);yy+=12.5*z})}}
   for(const [t,x,y] of lab){d.setFontSize(10.5*z);const tw=d.getTextWidth(t);d.setFillColor(255,107,87);d.roundedRect(x-tw/2-8*z,y-9*z,tw+16*z,18*z,9*z,9*z,'F');d.setTextColor(28,9,6);d.text(t,x-tw/2,y+3.5*z)}
@@ -462,13 +477,15 @@ function readFile(t,empty){ /* tiene solo ciò che l'app conosce */
   const d=JSON.parse(t),ok=i=>/^[\w-]{1,80}$/.test(i),n=x=>Number.isFinite(x)?Math.max(-1e6,Math.min(1e6,x)):0,o={maps:{},cards:{},links:{},saved:d.saved};if(d.app!=='ritagli-e-mappe')throw 0;
   for(const [i,m] of Object.entries(d.maps||{}))if(ok(i)&&m)o.maps[i]={name:String(m.name||'Mappa').slice(0,120),t:n(m.t)&&m.t||Date.now()};
   for(const [i,c] of Object.entries(d.cards||{}))if(ok(i)&&o.maps[c?.map]&&typeof c.text==='string'&&c.text.trim()){const text=c.text.slice(0,60000);const mk=(l,n)=>{let e=0;return(Array.isArray(l)?l:[]).filter(q=>Array.isArray(q)&&Number.isInteger(q[0])&&Number.isInteger(q[1])&&q[0]>=e&&q[1]>q[0]&&q[1]<=n&&(e=q[1])).map(q=>[q[0],q[1]])},marks=mk(c.marks,text.length),note=String(c.note||'').slice(0,60000);o.cards[i]={...(c.ti?{ti:1,tc:/^#[0-9a-f]{6}$/i.test(c.tc)?c.tc:CO[0][0],tk:Number.isFinite(c.tk)?Math.max(0,Math.min(100,c.tk)):30}:c.pi?{pi:1}:{}),map:c.map,text,marks,note,nm:mk(c.nm,note.length),t:Number.isFinite(c.t)?c.t:Date.now(),on:c.on!==false,x:n(c.x),y:n(c.y),...(ok(c.from)?{from:c.from}:{}),...(c.ref&&typeof c.ref.b==='string'&&['c','p','s','q','e'].every(k=>Number.isInteger(c.ref[k])&&c.ref[k]>=0)?{ref:{b:c.ref.b.slice(0,300),c:c.ref.c,p:c.ref.p,s:c.ref.s,q:c.ref.q,e:c.ref.e}}:{})}}
-  for(const [i,l] of Object.entries(d.links||{}))if(ok(i)&&o.cards[l?.a]&&o.cards[l?.b]&&o.cards[l.a].map===o.cards[l.b].map)o.links[i]={map:o.cards[l.a].map,a:l.a,b:l.b,label:String(l.label||'').slice(0,60)};
+  for(const [i,l] of Object.entries(d.links||{}))if(ok(i)&&o.cards[l?.a]&&o.cards[l?.b]&&o.cards[l.a].map===o.cards[l.b].map)o.links[i]={map:o.cards[l.a].map,a:l.a,b:l.b,label:String(l.label||'').slice(0,60),...(ok(l.via)?{via:l.via}:{})};
+  for(const [i,l] of Object.entries(o.links))if(l.via&&(l.via===i||o.links[l.via]?.map!==l.map))delete l.via;
   if(!empty&&!Object.keys(o.maps).length)throw 0;return o}
 function bring(o,copy){ /* stessi codici se si sovrascrive, nuovi se si tengono entrambe */
   const M={},I={},ops=[],ex=i=>S.maps[i];for(const [i,m] of Object.entries(o.maps)){M[i]=ex(i)&&copy?uid():i;ops.push(['maps',M[i],ex(i)&&copy?{name:m.name+' (importata)',t:Date.now()}:m])}
   for(const [i,c] of Object.entries(o.cards))I[i]=M[c.map]!==c.map||S.cards[i]&&S.cards[i].map!==c.map?uid():i;
   const keep=new Set();for(const [i,c] of Object.entries(o.cards)){keep.add('cards/'+I[i]);ops.push(['cards',I[i],{...c,map:M[c.map],...(c.from?{from:I[c.from]||''}:{})}])}
-  for(const [i,l] of Object.entries(o.links)){const k=M[l.map]!==l.map||S.links[i]&&S.links[i].map!==l.map?uid():i;keep.add('links/'+k);ops.push(['links',k,{...l,map:M[l.map],a:I[l.a],b:I[l.b]}])}
+  const LK={};for(const [i,l] of Object.entries(o.links))LK[i]=M[l.map]!==l.map||S.links[i]&&S.links[i].map!==l.map?uid():i;
+  for(const [i,l] of Object.entries(o.links)){const k=LK[i];keep.add('links/'+k);ops.push(['links',k,{...l,map:M[l.map],a:I[l.a],b:I[l.b],...(l.via?{via:LK[l.via]}:{})}])}
   const over=new Set(Object.keys(o.maps).filter(i=>ex(i)&&!copy));for(const c of['cards','links'])for(const [i,v] of Object.entries(S[c]))if(over.has(v.map)&&!keep.has(c+'/'+i))ops.push([c,i,null]);
   commit(ops,ops.filter(p=>p[0]==='maps').length>1?'Mappe importate':'Mappa importata');for(const i in o.maps)if(M[i]===i)delete exp[i];ls('exp',exp);show(M[Object.keys(o.maps)[0]])}
 $('imf').onchange=async()=>{const f=$('imf').files[0];$('imf').value='';if(!f)return;$('mn').close();try{inc=readFile(await f.text())}catch{return toast('Questo non è un file di mappa valido.')}
