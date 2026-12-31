@@ -31,7 +31,7 @@ small{font-size:13px;color:var(--soft)}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-body{--hh:61px;grid-template-rows:var(--hh) minmax(0,1fr) auto}#edge{position:fixed;top:0;left:0;right:0;height:14px;z-index:40;background:var(--bg);pointer-events:none;display:none}@media(display-mode:standalone){body{--hh:83px}#edge{display:block}header{padding-top:28px!important}}header{position:fixed;top:0;left:0;right:0;height:var(--hh);z-index:3;background:var(--bg);display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line)}
+body{--hh:55px;grid-template-rows:var(--hh) minmax(0,1fr) auto}#edge{position:fixed;top:0;left:0;right:0;height:11px;z-index:40;background:var(--bg);pointer-events:none;display:none}@media(display-mode:standalone){#edge{display:block}}header{position:fixed;top:0;left:0;right:0;height:var(--hh);z-index:3;background:var(--bg);display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line)}
 #ex.d::after{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff6b57;margin-left:7px;vertical-align:1px}
 #undo{width:auto;display:flex;align-items:center;gap:8px;padding:0 12px}@media(max-width:699px){#undo span{display:none}}
 #mr{position:absolute;z-index:3;border:2px dashed #ffe45c;background:#ffe45c2e;pointer-events:none}.ms #stage,.ms .k{cursor:crosshair}
@@ -107,6 +107,7 @@ dialog .c{padding:16px;display:grid;gap:14px}dialog h3{font-size:15px;margin:6px
 #login form{width:min(380px,100%);display:grid;gap:14px}#login h1{font-size:40px;line-height:1.05;margin:0}#login p{margin:0}#login label{display:grid;gap:4px;font-weight:600}
 #login input{background:#fff;color:#14183a;border-color:transparent}#login button.p{background:#ffe45c;color:#14183a}#login button.q{color:#fff;text-decoration:underline;background:none}#lm{min-height:24px}
 </style>
+<style>header{padding:11px 12px 3px!important}header button,#book .bh button,#book .bf button{min-height:40px}header .i,#book .bh .i{width:40px}#book .bh{padding:4px 10px}#book .bf{padding:4px 10px;min-height:49px}#pg{padding-top:14px}#toast{top:60px}</style>
 <div id="edge" aria-hidden="true"></div>
 <div id="login" hidden><form id="lf"><h1>Mappe concettuali</h1><p id="lp">Accedi per aprire le tue mappe.</p><label>Email<input id="le" type="email" name="email" autocomplete="username" required></label><label>Password<input id="lw" type="password" name="password" autocomplete="current-password" required></label><p id="lm" role="alert"></p><button class="p">Entra</button><button type="button" class="q" id="lr0">Password dimenticata</button></form></div>
 <style>
