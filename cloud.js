@@ -34,12 +34,19 @@
     const track = p => { OWN.busy++; OWN.changed(); p.then(() => { OWN.err = ''; }, e => { OWN.err = e.code === 'permission-denied' ? 'Salvataggio rifiutato' : 'Non salvato'; }).finally(() => { OWN.busy--; OWN.changed(); }); };
     /* Firestore conferma solo quando risponde il server; la modifica però è già al sicuro sul dispositivo */
     const soon = p => { track(p); return new Promise(r => setTimeout(r, 120)); };
+    /* Firestore rifiuta l'intero documento se un campo è undefined o se un elenco ne contiene un altro
+       (le evidenziature sono [[inizio, fine], …]): i primi si tolgono, i secondi si avvolgono in {_a: […]} */
+    const pack = (v, inside) => Array.isArray(v) ? (a => inside ? { _a: a } : a)(v.map(x => pack(x, true)))
+      : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, pack(x)])) : v;
+    const unpack = v => Array.isArray(v) ? v.map(unpack) : v && typeof v === 'object' ? Array.isArray(v._a) ? v._a.map(unpack)
+      : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, unpack(x)])) : v;
+    const clean = v => pack(JSON.parse(JSON.stringify(v)));
     return {
-      doc: path => ({ set: v => soon(fs.doc(root + path).set(v)), delete: () => soon(fs.doc(root + path).delete()) }),
+      doc: path => ({ set: v => soon(fs.doc(root + path).set(clean(v))), delete: () => soon(fs.doc(root + path).delete()) }),
       collection: name => ({ onSnapshot(next, error) {
-        let last = null, sure = false, t = 0;
-        const pass = s => next({ docs: s.docs, metadata: { fromCache: !sure } });
-        const trust = () => { if (!sure && last && (known || !navigator.onLine)) { sure = true; pass(last); } };
+        let last = null, sure = false, t = 0; const from = Date.now();
+        const pass = s => next({ docs: s.docs.map(d => ({ id: d.id, data: () => unpack(d.data()) })), metadata: { fromCache: !sure } });
+        const trust = () => { if (!sure && last && (!navigator.onLine || known && (last.size || name === 'links' || Date.now() - from > 12000))) { sure = true; pass(last); } };
         t = setInterval(() => { trust(); if (sure) clearInterval(t); }, 2500);
         return fs.collection(root + name).onSnapshot({ includeMetadataChanges: true }, s => {
           last = s; if (s.size) known = true;

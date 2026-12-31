@@ -108,6 +108,7 @@ dialog .c{padding:16px;display:grid;gap:14px}dialog h3{font-size:15px;margin:6px
 #login input{background:#fff;color:#14183a;border-color:transparent}#login button.p{background:#ffe45c;color:#14183a}#login button.q{color:#fff;text-decoration:underline;background:none}#lm{min-height:24px}
 </style>
 <style>header{padding:11px 12px 3px!important}header button,#book .bh button,#book .bf button{min-height:40px}header .i,#book .bh .i{width:40px}#book .bh{padding:4px 10px}#book .bf{padding:4px 10px;min-height:49px}#pg{padding-top:14px}#toast{top:60px}</style>
+<style>#pg:focus,#pg:focus-visible{outline:none}</style>
 <div id="edge" aria-hidden="true"></div>
 <div id="login" hidden><form id="lf"><h1>Mappe concettuali</h1><p id="lp">Accedi per aprire le tue mappe.</p><label>Email<input id="le" type="email" name="email" autocomplete="username" required></label><label>Password<input id="lw" type="password" name="password" autocomplete="current-password" required></label><p id="lm" role="alert"></p><button class="p">Entra</button><button type="button" class="q" id="lr0">Password dimenticata</button></form></div>
 <style>
@@ -150,14 +151,14 @@ let hold=0,local=false;try{localStorage.setItem('rm-x','1');local=true}catch{}
 const park=()=>ls('pend',Object.fromEntries([...fly,...pend]));
 for(const n of['gesturestart','gesturechange'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});document.addEventListener('dblclick',e=>{if(!e.target.closest('#pg,#ct,input,textarea,#spl'))e.preventDefault()});
 const again=()=>{hold=0;pump()};if(window.OWN)OWN.changed=()=>status();addEventListener('offline',()=>status());addEventListener('online',()=>status());addEventListener('online',again);
-const pend=new Map(),fly=new Map();let busy=0,fail='';
+const bad=new Set(),pend=new Map(),fly=new Map();let busy=0,fail='';
 const status=()=>{if(window.OWN){$('save').textContent=OWN.err||(fail?fail:OWN.waiting()||pend.size||busy?(navigator.onLine?'Salvo…':'Senza rete: salvato qui'):ready?(navigator.onLine?'Salvato':'Senza rete'):'');return}$('save').textContent=mode==='local'?fst?fst:local?'Salvato su questo dispositivo':'Salvataggio bloccato dal browser':fail||(pend.size||busy?'Salvo…':ready?'Salvato':'')};
 async function pump(){
   while(db&&busy<4&&!hold){
     const e=[...pend].find(([k])=>!fly.has(k));if(!e)break;
     const [k,v]=e;pend.delete(k);fly.set(k,v);busy++;status();
     (async()=>{let err;for(let i=0;i<5;i++){try{const d=db.doc(k);v?await d.set(v):await d.delete();err=null;break}catch(x){err=x;if(!['unavailable','resource_exhausted'].includes(x?.code))break;await new Promise(r=>setTimeout(r,600*2**i+Math.random()*400))}}
-      fly.delete(k);busy--;if(err&&['unavailable','resource_exhausted'].includes(err.code)){if(!pend.has(k))pend.set(k,v);fail='In attesa di rete';if(!hold)hold=setTimeout(again,8000)}else if(err){fail='Non salvato';toast(err.code==='quota_exceeded'?'Archivio pieno: questa modifica non è stata salvata.':'Una modifica non è stata salvata. Controlla la connessione e riprova.')}else fail='';park();status();pump()})();
+      fly.delete(k);busy--;if(err&&['unavailable','resource_exhausted'].includes(err.code)){if(!pend.has(k))pend.set(k,v);fail='In attesa di rete';if(!hold)hold=setTimeout(again,8000)}else if(err){bad.add(k);fail='Non salvato';toast(err.code==='quota_exceeded'?'Archivio pieno: questa modifica non è stata salvata.':'Una modifica non è stata salvata. Controlla la connessione e riprova.')}else{bad.delete(k);fail=bad.size?'Non salvato':''}park();status();pump()})();
   }
 }
 const undoS=[],redoS=[];
