@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Sostituire ID_UTENTE con il codice "UID" del proprio account: nessun altro può leggere o scrivere.
+    match /users/ID_UTENTE/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == 'ID_UTENTE';
+    }
+  }
+}
