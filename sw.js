@@ -1,5 +1,5 @@
 /* Conserva l'app sul dispositivo. Le pagine si aggiornano dalla rete quando c'è, altrimenti dalla copia. */
-const C = 'mappe-v4';
+const C = 'mappe-v5';
 const FILES = ['./', 'config.js', 'cloud.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png',
   'vendor/firebase-app-compat.js', 'vendor/firebase-auth-compat.js', 'vendor/firebase-firestore-compat.js', 'vendor/jspdf.umd.min.js', 'vendor/pdf.min.js', 'vendor/pdf.worker.min.js',
   'font/pdf.ttf', 'font/literata-latin-opsz-normal.woff2', 'font/literata-latin-ext-opsz-normal.woff2', 'font/literata-greek-opsz-normal.woff2',
