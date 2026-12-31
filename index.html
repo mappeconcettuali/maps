@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8">
 <title>Mappe concettuali</title>
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <link rel="manifest" href="manifest.webmanifest">
@@ -14,7 +14,7 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#12152e);--ink:light-dark(#14183a,#eceefc);--soft:light-dark(#575d85,#a9b0dc);--line:light-dark(#d9dcf0,#343a6b);--mat:light-dark(#2f49d1,#1b2670);--grid:light-dark(#4a62e0,#28358a);--paper:light-dark(#ffffff,#2b3164);--mine:#ffe45c;--hl:light-dark(#ffe45c,#7d6a00);--act:light-dark(#2f49d1,#9fb0ff);--onact:light-dark(#ffffff,#12152e);--bad:light-dark(#b3261e,#ff9d94)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}html,body{height:100%}
+*{box-sizing:border-box;min-width:0}html,body{height:100%;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}button,input,textarea,select,label,summary,dialog,#pg,header{touch-action:pan-x pan-y}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow:hidden;display:grid;grid-template:"h" auto "m" minmax(0,1fr) "t" auto/minmax(0,1fr)}
 .i{width:44px;padding:0;display:grid;place-items:center;flex:none}.i svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 [data-hl][aria-pressed=true],[data-er][aria-pressed=true]{background:#ffe45c;color:#14183a;border-color:#14183a}
@@ -31,7 +31,7 @@ small{font-size:13px;color:var(--soft)}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{grid-area:h;display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line)}
+body{grid-template-rows:61px minmax(0,1fr) auto}header{position:fixed;top:0;left:0;right:0;height:61px;z-index:3;background:var(--bg);display:flex;align-items:center;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line)}
 #ex.d::after{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#ff6b57;margin-left:7px;vertical-align:1px}
 #undo{width:auto;display:flex;align-items:center;gap:8px;padding:0 12px}@media(max-width:699px){#undo span{display:none}}
 #mr{position:absolute;z-index:3;border:2px dashed #ffe45c;background:#ffe45c2e;pointer-events:none}.ms #stage,.ms .k{cursor:crosshair}
@@ -142,6 +142,7 @@ const msg=(a,b)=>{$('meh').textContent=a;$('mep').textContent=b};
 /* ---------- archivio ---------- */
 let hold=0,local=false;try{localStorage.setItem('rm-x','1');local=true}catch{}
 const park=()=>ls('pend',Object.fromEntries([...fly,...pend]));
+for(const n of['gesturestart','gesturechange'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});document.addEventListener('dblclick',e=>{if(!e.target.closest('#pg,#ct,input,textarea,#spl'))e.preventDefault()});
 const again=()=>{hold=0;pump()};if(window.OWN)OWN.changed=()=>status();addEventListener('offline',()=>status());addEventListener('online',()=>status());addEventListener('online',again);
 const pend=new Map(),fly=new Map();let busy=0,fail='';
 const status=()=>{if(window.OWN){$('save').textContent=OWN.err||(fail?fail:OWN.waiting()||pend.size||busy?(navigator.onLine?'Salvo…':'Senza rete: salvato qui'):ready?(navigator.onLine?'Salvato':'Senza rete'):'');return}$('save').textContent=mode==='local'?fst?fst:local?'Salvato su questo dispositivo':'Salvataggio bloccato dal browser':fail||(pend.size||busy?'Salvo…':ready?'Salvato':'')};
@@ -210,7 +211,7 @@ const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 function look2(c){const k=(c.tk??30)/100,h=c.tc||CO[0][0],b=rgb(h).map(v=>Math.round(255+(v-255)*k)),l=b.map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4}),L=.2126*l[0]+.7152*l[1]+.0722*l[2];return{h,b,t:1.05/(L+.05)>(L+.05)/.062?[255,255,255]:[20,24,58]}}
 function dress(e,c){for(const [k,v] of Object.entries(c.ti?(o=>({'--tc':o.h,'--tb':`rgb(${o.b})`,'--tt':`rgb(${o.t})`}))(look2(c)):{'--tc':'','--tb':'','--tt':''}))v?e.style.setProperty(k,v):e.style.removeProperty(k)}
 function hOf(c){return els.get(c.id)?.offsetHeight||40+Math.ceil(c.text.length/(c.pi?15:28))*22+(c.note?20+Math.ceil(c.note.length/32)*20:0)}
-function view(){$('world').style.transform=`translate(${V.x}px,${V.y}px) scale(${V.z})`;const g=40*V.z;$('stage').style.backgroundSize=`${g}px ${g}px`;$('stage').style.backgroundPosition=`${V.x}px ${V.y}px`}
+function view(){$('world').style.transform=`translate(${V.x}px,${V.y}px) scale(${V.z})`;let g=40*V.z;while(g<20)g*=2;$('stage').style.backgroundSize=`${g}px ${g}px`;$('stage').style.backgroundPosition=`${V.x}px ${V.y}px`}
 let vt;const keep=()=>{const c=cur;clearTimeout(vt);vt=setTimeout(()=>ls('v-'+c,V),400)};
 function map(){
   let p=all();const seen=new Set();$('me').hidden=!!p.length;if(ready&&!p.length)msg('Incolla il primo testo','Tocca «Nuovo testo» per ogni pezzetto che vuoi mettere sulla mappa.');
@@ -526,7 +527,7 @@ $('bfi').onchange=async()=>{const f=$('bfi').files[0];$('bfi').value='';if(!f)re
   try{if(/\.acsm$/i.test(f.name))throw Error('drm');const b=/\.txt$/i.test(f.name)?txt(await f.text(),f.name):await epub(await f.arrayBuffer());B=b;ls('bpos',{c:0,p:0});let kept=true;try{await bdb('put',b)}catch{kept=false}reader(true);chap(0,0);toast(kept?'Libro aperto':'Libro aperto, ma il browser non lo conserva: andrà reimportato')}
   catch(e){toast(e?.message==='drm'?'Questo libro è protetto da DRM: non posso leggerlo.':e?.message==='empty'?'In questo libro non trovo testo leggibile.':typeof DecompressionStream==='undefined'?'Serve una versione più recente del browser o di iPadOS.':'Non riesco a leggere questo file. Serve un EPUB senza DRM.')}};
 function reader(v){rd=v;ls('rd',v);document.body.classList.toggle('rd',v);pickSet(null);render();if(v)$('pg').focus({preventScroll:true})}
-async function bookOpen(){if(!B)try{B=await bdb('get')||null}catch{}if(!B)return $('bfi').click();reader(true);const s=ls('bpos')||{};chap(s.c||0,s.p||0)}
+function bookOpen(){if(!B)return $('bfi').click();reader(true);const s=ls('bpos')||{};chap(s.c||0,s.p||0)}
 $('bx').onclick=()=>reader(false);
 const tocAt=()=>{let t=B.toc[0];const p=topB();for(const x of B.toc)if(x.c<ci||x.c===ci&&x.p<=p)t=x;return t};
 function chap(c,p){ci=Math.max(0,Math.min(B.ch.length-1,c));$('pg').innerHTML=B.ch[ci].map((b,i)=>b.h?`<h2 data-i="${i}"></h2>`:`<p data-i="${i}"></p>`).join('');paint(true);$('pg').scrollTop=0;if(p)$('pg').children[p]?.scrollIntoView({block:'start'});$('pv').disabled=!ci;$('nx').disabled=ci>=B.ch.length-1;where()}
