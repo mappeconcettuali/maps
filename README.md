@@ -6,4 +6,4 @@ App per costruire mappe concettuali con brani di testo, note e post-it, con lett
 - `sw.js`: funzionamento senza rete. `firestore.rules`: modello delle regole del database.
 - Le mappe e i libri non stanno in questo progetto. Non caricare qui file JSON delle mappe né EPUB: sarebbero pubblici.
 
-Librerie incluse in `vendor` e `font`: Firebase JS SDK (Apache 2.0), jsPDF (MIT), Literata, Instrument Sans e Liberation Serif (SIL OFL).
+Librerie incluse in `vendor` e `font`: Firebase JS SDK (Apache 2.0), jsPDF (MIT), pdf.js (Apache 2.0), Literata, Instrument Sans e Liberation Serif (SIL OFL).
